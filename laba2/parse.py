@@ -4,18 +4,26 @@ from domain import Point, Line, Circle
 
 
 def parse_point(text: str):
-    pattern = r"^\s*Point\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)\s*$"
+    pattern = (
+        r"^\s*Point\s*\(\s*"
+        r"(-?\d+(?:\.\d+)?)\s*,\s*"
+        r"(-?\d+(?:\.\d+)?)"
+        r"\s*\)\s*$"
+    )
 
     match = re.match(pattern, text)
+
     if not match:
-        return None, f"Некорректный формат Point"
+        return None, "Некорректный формат Point"
 
     try:
         x = float(match.group(1))
         y = float(match.group(2))
+
         return Point(x, y), None
+
     except ValueError:
-        return None, f"Некорректный формат координаты Point"
+        return None, "Некорректные координаты Point"
 
 
 def parse_line(text: str):
@@ -28,8 +36,10 @@ def parse_line(text: str):
     )
 
     match = re.match(pattern, text)
+
     if not match:
-        return None, f"Некорректный формат Line"
+        return None, "Некорректный формат Line"
+
     try:
         x1 = float(match.group(1))
         y1 = float(match.group(2))
@@ -40,8 +50,9 @@ def parse_line(text: str):
             start=Point(x1, y1),
             end=Point(x2, y2)
         ), None
+
     except ValueError:
-        return None, f"Некорректный формат координаты Line"
+        return None, "Некорректные координаты Line"
 
 
 def parse_circle(text: str):
@@ -53,8 +64,9 @@ def parse_circle(text: str):
     )
 
     match = re.match(pattern, text)
+
     if not match:
-        return None, f"Некорректный формат Circle"
+        return None, "Некорректный формат Circle"
 
     try:
         x = float(match.group(1))
@@ -62,14 +74,15 @@ def parse_circle(text: str):
         radius = float(match.group(3))
 
         if radius < 0:
-            return None, f"Радиус Circle не может быть отрицательным"
+            return None, "Радиус Circle не может быть отрицательным"
 
         return Circle(
             center=Point(x, y),
             radius=radius
         ), None
+
     except ValueError:
-        return None, f"Некорректный формат данных Circle"
+        return None, "Некорректные данные Circle"
 
 
 def parse_object(text: str):
@@ -84,4 +97,4 @@ def parse_object(text: str):
     if text.startswith("Circle"):
         return parse_circle(text)
 
-    return None, "некорректный формат данных"
+    return None, "Неизвестный тип объекта"
