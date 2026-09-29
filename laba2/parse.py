@@ -3,22 +3,22 @@ import re
 from domain import Point, Line, Circle
 
 
-def parse_point(text: str) -> Point | None:
+def parse_point(text: str) -> Point | str:
     pattern = r"^\s*Point\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)\s*$"
 
     match = re.match(pattern, text)
     if not match:
-        return None
+        return f"Некорректный формат Point: {text}"
 
     try:
         x = float(match.group(1))
         y = float(match.group(2))
         return Point(x, y)
     except ValueError:
-        return None
+        return f"Некорректный формат координаты Point: {text}"
 
 
-def parse_line(text: str) -> Line | None:
+def parse_line(text: str) -> Line | str:
     pattern = (
         r"^\s*Line\s*\(\s*"
         r"Point\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)"
@@ -29,8 +29,7 @@ def parse_line(text: str) -> Line | None:
 
     match = re.match(pattern, text)
     if not match:
-        return None
-
+        return f"Некорректный формат Line: {text}"
     try:
         x1 = float(match.group(1))
         y1 = float(match.group(2))
@@ -42,10 +41,10 @@ def parse_line(text: str) -> Line | None:
             end=Point(x2, y2)
         )
     except ValueError:
-        return None
+        return f"Некорректный формат координаты Line: {text}"
 
 
-def parse_circle(text: str) -> Circle | None:
+def parse_circle(text: str) -> Circle | str:
     pattern = (
         r"^\s*Circle\s*\(\s*"
         r"Point\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)"
@@ -55,7 +54,7 @@ def parse_circle(text: str) -> Circle | None:
 
     match = re.match(pattern, text)
     if not match:
-        return None
+        return f"Некорректный формат Circle: {text}"
 
     try:
         x = float(match.group(1))
@@ -63,14 +62,14 @@ def parse_circle(text: str) -> Circle | None:
         radius = float(match.group(3))
 
         if radius < 0:
-            return None
+            return f"Радиус Circle не может быть отрицательным {text}"
 
         return Circle(
             center=Point(x, y),
             radius=radius
         )
     except ValueError:
-        return None
+        return f"Некорректный формат данных Circle: {text}"
 
 
 def parse_object(text: str):

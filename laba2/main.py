@@ -23,9 +23,18 @@ def main():
         help="операция: print или count"
     )
 
+    parser.add_argument(
+        "--l",
+        "--log",
+        required=False,
+        help="записать вывод в файл"
+    )
+
     args = parser.parse_args()
 
     objects = read_objects(args.file)
+
+
 
     if args.oper == "print":
         for obj in objects:
