@@ -4,10 +4,6 @@ from domain import Point, Line, Circle
 
 
 def parse_point(text: str) -> Point | None:
-    """
-    Разбирает строку вида:
-        Point(3.4, 5.5)
-    """
     pattern = r"^\s*Point\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)\s*$"
 
     match = re.match(pattern, text)
@@ -23,10 +19,6 @@ def parse_point(text: str) -> Point | None:
 
 
 def parse_line(text: str) -> Line | None:
-    """
-    Разбирает строку вида:
-        Line(Point(1.2, 3.4), Point(5, 6))
-    """
     pattern = (
         r"^\s*Line\s*\(\s*"
         r"Point\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)"
@@ -54,10 +46,6 @@ def parse_line(text: str) -> Line | None:
 
 
 def parse_circle(text: str) -> Circle | None:
-    """
-    Разбирает строку вида:
-        Circle(Point(5, 6), 7)
-    """
     pattern = (
         r"^\s*Circle\s*\(\s*"
         r"Point\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)"
@@ -74,7 +62,6 @@ def parse_circle(text: str) -> Circle | None:
         y = float(match.group(2))
         radius = float(match.group(3))
 
-        # Радиус не может быть отрицательным
         if radius < 0:
             return None
 
@@ -87,7 +74,6 @@ def parse_circle(text: str) -> Circle | None:
 
 
 def parse_object(text: str):
-    """Пытается определить тип объекта и создать его."""
     text = text.strip()
 
     if text.startswith("Point"):

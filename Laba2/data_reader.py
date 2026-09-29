@@ -1,7 +1,6 @@
 from parse import parse_object
 
 def read_objects(filename: str) -> list:
-    """Читает объекты из файла. Некорректные строки пропускает."""
     objects = []
 
     try:
@@ -9,7 +8,6 @@ def read_objects(filename: str) -> list:
             for line_number, line in enumerate(file, start=1):
                 line = line.strip()
 
-                # Пустые строки игнорируем
                 if not line:
                     continue
 
