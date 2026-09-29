@@ -8,14 +8,14 @@ def parse_point(text: str):
 
     match = re.match(pattern, text)
     if not match:
-        return None, f"Некорректный формат Point: {text}"
+        return None, f"Некорректный формат Point"
 
     try:
         x = float(match.group(1))
         y = float(match.group(2))
-        return Point(x, y)
+        return Point(x, y), None
     except ValueError:
-        return None, f"Некорректный формат координаты Point: {text}"
+        return None, f"Некорректный формат координаты Point"
 
 
 def parse_line(text: str):
@@ -29,7 +29,7 @@ def parse_line(text: str):
 
     match = re.match(pattern, text)
     if not match:
-        return None, f"Некорректный формат Line: {text}"
+        return None, f"Некорректный формат Line"
     try:
         x1 = float(match.group(1))
         y1 = float(match.group(2))
@@ -39,9 +39,9 @@ def parse_line(text: str):
         return Line(
             start=Point(x1, y1),
             end=Point(x2, y2)
-        )
+        ), None
     except ValueError:
-        return None, f"Некорректный формат координаты Line: {text}"
+        return None, f"Некорректный формат координаты Line"
 
 
 def parse_circle(text: str):
@@ -54,7 +54,7 @@ def parse_circle(text: str):
 
     match = re.match(pattern, text)
     if not match:
-        return None, f"Некорректный формат Circle: {text}"
+        return None, f"Некорректный формат Circle"
 
     try:
         x = float(match.group(1))
@@ -62,14 +62,14 @@ def parse_circle(text: str):
         radius = float(match.group(3))
 
         if radius < 0:
-            return None, f"Радиус Circle не может быть отрицательным {text}"
+            return None, f"Радиус Circle не может быть отрицательным"
 
         return Circle(
             center=Point(x, y),
             radius=radius
-        )
+        ), None
     except ValueError:
-        return None, f"Некорректный формат данных Circle: {text}"
+        return None, f"Некорректный формат данных Circle"
 
 
 def parse_object(text: str):

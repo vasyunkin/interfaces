@@ -1,20 +1,12 @@
 from parse import parse_object
 
-def read_objects(filename: str, log_filename: str | None = None) -> list:
+
+def read_objects(filename: str, log_filename: str | None = None):
     objects = []
 
-    log_file = None
-
     try:
-        if log_filename:
-            log_file = open(
-                log_filename,
-                "w",
-                encoding="utf-8"
-            )
-
-
         with open(filename, "r", encoding="utf-8") as file:
+
             for line_number, line in enumerate(file, start=1):
                 line = line.strip()
 
@@ -25,11 +17,17 @@ def read_objects(filename: str, log_filename: str | None = None) -> list:
 
                 if obj is not None:
                     objects.append(obj)
-                elif log_file is not None:
-                    log_file.write(
-                        f"Строка {line_number}: {error}\n"
-                        f"  Данные: {line}\n"
-                    )
+                    continue
+
+                error_message = (
+                    f"Строка {line_number}: {error}\n"
+                    f"  Данные: {line}\n"
+                )
+
+                if log_filename:
+                    write_log(log_filename, error_message)
+                else:
+                    print(error_message, end="")
 
     except FileNotFoundError:
         print(f"Ошибка: файл '{filename}' не найден.")
@@ -39,9 +37,13 @@ def read_objects(filename: str, log_filename: str | None = None) -> list:
         print(f"Ошибка при чтении файла: {error}")
         raise SystemExit(1)
 
-    finally:
-        if log_file is not None:
-            log_file.close()
-
-
     return objects
+
+
+def write_log(filename: str, message: str):
+    try:
+        with open(filename, "a", encoding="utf-8") as file:
+            file.write(message)
+
+    except OSError as error:
+        print(f"Ошибка при записи в лог '{filename}': {error}")

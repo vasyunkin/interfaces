@@ -1,6 +1,29 @@
+from dotenv import load_dotenv, set_key
+
 import argparse
 
 from data_reader import read_objects
+
+
+ENV_FILE = ".env"
+LOG_ENV_NAME = "LOG_FILE"
+
+
+def get_log_path(log_argument: str | None):
+    load_dotenv(ENV_FILE)
+
+    if log_argument:
+        set_key(
+            ENV_FILE,
+            LOG_ENV_NAME,
+            log_argument
+        )
+
+        return log_argument
+
+    from os import getenv
+
+    return getenv(LOG_ENV_NAME)
 
 
 def main():
@@ -24,17 +47,20 @@ def main():
     )
 
     parser.add_argument(
-        "--l",
         "--log",
+        "--l",
         required=False,
-        help="записать вывод в файл"
+        help="записать ошибки в файл"
     )
 
     args = parser.parse_args()
 
-    objects = read_objects(args.file)
+    log_path = get_log_path(args.log)
 
-
+    objects = read_objects(
+        args.file,
+        log_path
+    )
 
     if args.oper == "print":
         for obj in objects:
