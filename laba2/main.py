@@ -7,27 +7,27 @@ from data_reader import read_objects
 
 LOG_ENV_NAME = "LOG_FILE"
 
-
-def get_log_path(log_argument: str | None):
-    if log_argument:
-        save_log_path(log_argument)
-        return log_argument
-
-    return os.getenv(LOG_ENV_NAME)
-
-
-def save_log_path(log_path: str):
-    subprocess.run(
-        ["setx", LOG_ENV_NAME, log_path],
-        check=True
-    )
-
-
-def clear_log_path():
-    subprocess.run(
-        ["setx", LOG_ENV_NAME, ""],
-        check=True
-    )
+"""опасный код"""
+# def get_log_path(log_argument: str | None):
+#     if log_argument:
+#         save_log_path(log_argument)
+#         return log_argument
+#
+#     return os.getenv(LOG_ENV_NAME)
+#
+#
+# def save_log_path(log_path: str):
+#     subprocess.run(
+#         ["setx", LOG_ENV_NAME, log_path],
+#         check=True
+#     )
+#
+#
+# def clear_log_path():
+#     subprocess.run(
+#         ["setx", LOG_ENV_NAME, ""],
+#         check=True
+#     )
 
 
 def main():
